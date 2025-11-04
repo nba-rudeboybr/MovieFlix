@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <title>Detalhes do Filme</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #fff;
+            background-color: #111;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            padding: 40px;
+        }
+
+        .overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .filme-poster {
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+        }
+
+        .filme-info {
+            flex: 1;
+        }
+
+        .filme-info h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .filme-info p {
+            margin-bottom: 10px;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        .filme-info .detalhes {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .botao-trailer {
+            display: inline-block;
+            padding: 12px 20px;
+            background-color: #e50914;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .botao-trailer:hover {
+            background-color: #f6121d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay">
+        <img id="poster-filme" class="filme-poster" src="" alt="Poster do filme" />
+        <div class="filme-info">
+            <h1 id="titulo-filme">Carregando...</h1>
+            <p class="detalhes" id="detalhes-filme"></p>
+            <p id="descricao-filme"></p>
+            <a id="trailer-link" class="botao-trailer" href="#" target="_blank">Assistir Trailer</a>
+        </div>
+    </div>
+
+    <script>
+        function getParametroURL(nome) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(nome);
+        }
+
+        const filmeId = getParametroURL('id');
+
+        const filmes = {
+             'thelast': {
+                titulo: 'The Last of US',
+                descricao: 'Uma série de suspense e ficção científica ambientada nos anos 80.',
+                poster: 'img/Stranger Things Capa.png',
+                genero: 'Ficção científica, Suspense',
+                ano: 2016,
+                notaIMDB: 8.7,
+                trailerYoutube: 'https://www.youtube.com/watch?v=b9EkMc79ZSU',
+                background: 'img/bg-stranger-things.jpg'
+            },
+            
+            
+            'stranger': {
+                titulo: 'Stranger Things',
+                descricao: 'Uma série de suspense e ficção científica ambientada nos anos 80.',
+                poster: 'img/Stranger Things Capa.png',
+                genero: 'Ficção científica, Suspense',
+                ano: 2016,
+                notaIMDB: 8.7,
+                trailerYoutube: 'https://www.youtube.com/watch?v=b9EkMc79ZSU',
+                background: 'img/bg-stranger-things.jpg'
+            },
+            'you': {
+                titulo: 'You',
+                descricao: 'Um suspense psicológico sobre um homem obcecado.',
+                poster: 'img/You Netflix.png',
+                genero: 'Suspense, Drama',
+                ano: 2018,
+                notaIMDB: 7.7,
+                trailerYoutube: 'https://www.youtube.com/watch?v=mNkyrdzzWok',
+                background: 'img/bg-you.jpg'
+            },
+            'thewalking': {
+                titulo: 'The Walking Dead',
+                descricao: 'Um grupo de sobreviventes luta em um mundo dominado por zumbis.',
+                poster: 'img/The Walking Dead.jpg',
+                genero: 'Terror, Drama',
+                ano: 2010,
+                notaIMDB: 8.2,
+                trailerYoutube: 'https://www.youtube.com/watch?v=sfAc2U20uyg',
+                background: 'img/bg-walking-dead.jpg'
+            },
+            'guerra': {
+                titulo: 'Guerra Civil',
+                descricao: 'Uma batalha entre dois gays que queriam comer um baita viadinho.',
+                poster: 'img/poster-civil-war.jpg',
+                genero: 'Ação, Drama',
+                ano: 2024,
+                notaIMDB: 7.9,
+                trailerYoutube: 'https://www.youtube.com/watch?v=FRLYZn5PGuA', // coloque o link certo
+                background: 'img/bg-civil-war.jpg'
+            }
+        };
+
+        if (filmeId && filmes[filmeId]) {
+            const filme = filmes[filmeId];
+
+            document.getElementById('titulo-filme').textContent = filme.titulo;
+            document.getElementById('poster-filme').src = filme.poster;
+            document.getElementById('descricao-filme').textContent = filme.descricao;
+            document.getElementById('detalhes-filme').textContent = `${filme.genero} • ${filme.ano} • IMDB ${filme.notaIMDB}`;
+            document.getElementById('trailer-link').href = filme.trailerYoutube;
+
+            // Aplicar o background
+            document.body.style.backgroundImage = `url('${filme.background}')`;
+        } else {
+            document.getElementById('titulo-filme').textContent = 'Filme não encontrado.';
+            document.getElementById('poster-filme').style.display = 'none';
+            document.getElementById('descricao-filme').textContent = '';
+            document.getElementById('detalhes-filme').textContent = '';
+            document.getElementById('trailer-link').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
